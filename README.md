@@ -5,8 +5,9 @@ Plantilla de email (estética del portfolio) + generador + hosting de imágenes 
 ## Cómo funciona
 - `templates/email.html` / `email.txt` (inglés) y `email.es.html` / `email.es.txt` (español): email completo con resumen, proyectos (Orbita Eventos, CompliA, Tuenti) y cómo trabajo.
 - `templates/dm.txt` / `dm.es.txt`: mensaje privado corto para LinkedIn, para la recruiter de la búsqueda o cualquier otra.
-- Variables: `{{HELLO}}` ("Hi Sarah" / "Hola Sarah", o "Hi there" / "Hola" si no hay nombre), `{{COMPANY}}`, `{{ROLE}}`, `{{STACK}}`, `{{WHY_YOU}}`.
-- `data/applications.json`: una entrada por postulación (`"lang": "en"` o `"es"`, `"to"` opcional) → `npm run build` genera `dist/emails/<slug>.html`, `.txt` y `.dm.txt`.
+- Variables: `{{HELLO}}` ("Hi Sarah" / "Hola Sarah", o "Hi there" / "Hola" si no hay nombre), `{{COMPANY}}`, `{{AT_COMPANY}}` (" en Empresa", o nada si no se sabe la empresa), `{{ROLE}}`, `{{STACK}}`, `{{WHY_YOU}}`, `{{SALARY}}` (pretensión, opcional), `{{KEYWORD}}` (palabra clave que pide la recruiter en el DM, opcional), `{{CV_LINE}}` ("te envié el CV por mail" o "te adjunto el CV acá").
+- La lógica de variables está en `site/vars.js` y la usan el composer y el build.
+- `data/applications.json`: una entrada por postulación (`"lang": "en"` o `"es"`, y opcionales `"to"`, `"salary"`, `"keyword"`, `"cv_by_email"`) → `npm run build` genera `dist/emails/<slug>.html`, `.txt` y `.dm.txt`.
 - `site/index.html`: **composer** web. Elegís idioma, completás los campos, ves la vista previa y copiás el email (rico, HTML o texto), el asunto y el DM. Acepta los campos por URL (`?lang=es&company=...`).
 
 - `site/tracker.html`: **tracker** de postulaciones (contador diario vs meta de 15, follow-ups a los 6 días, exportar CSV / `applications.json`, backup). Cada fila tiene un botón *Email* que abre el composer con los datos ya cargados.

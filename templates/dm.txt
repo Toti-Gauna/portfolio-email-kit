@@ -1,8 +1,8 @@
-{{HELLO}}, I saw you're hiring for {{ROLE}} at {{COMPANY}} and wanted to reach out directly.
+{{KEYWORD}}{{HELLO}}, I saw you're hiring for {{ROLE}}{{AT_COMPANY}} and wanted to reach out directly.
 
 I'm a Senior AI Fullstack Engineer in Argentina with 5 years shipping to production: CompliA, an AI assistant used by 4,000 people at Telefónica, and the Tuenti app with 20,000 monthly users. I work with {{STACK}}. {{WHY_YOU}}
 
-I've also sent my CV by email. Would you be open to a quick 15-minute call this week?
+{{SALARY}}{{CV_LINE}} Would you be open to a quick 15-minute call this week?
 
 Thanks!
 Ignacio

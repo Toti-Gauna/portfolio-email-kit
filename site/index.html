@@ -20,21 +20,23 @@ main{padding:24px;background:#050505}iframe{width:100%;max-width:640px;height:15
 <label>First name (vacío = saludo genérico)</label><input id="first_name" value="Sarah">
 <label>Stack</label><input id="stack" value="React, Next.js, Node.js, Python and Java">
 <label>Why you (1-2 frases)</label><textarea id="why_you">Your work on document intelligence for legal teams is close to what I built, so I could help from day one.</textarea>
+<label>Pretensión (opcional)</label><input id="salary" placeholder="USD 3.000 mensuales brutos">
+<label>Palabra clave del DM (opcional)</label><input id="keyword" placeholder="NET PART TIME">
+<label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="cv_by_email" checked style="width:auto"> CV enviado por mail (si no, el DM dice que lo adjuntás)</label>
 <label>Subject</label><input id="subject" readonly>
 <div><button id="cRich">Copy email (rich)</button><button id="cHtml" class="alt">Copy HTML</button><button id="cTxt" class="alt">Copy text</button><button id="cSub" class="alt">Copy subject</button></div>
 <label>Mensaje privado (LinkedIn)</label><textarea id="dm" readonly style="min-height:220px"></textarea>
 <div><button id="cDm">Copy DM</button></div>
 <div id="msg"></div></aside>
 <main><iframe id="pv" title="preview"></iframe></main></div>
-<script>
-const $=id=>document.getElementById(id),F=["lang","company","role","first_name","stack","why_you"];
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+<script type="module">
+import { LANGS, esc, fill } from "./vars.js";
+const $=id=>document.getElementById(id),F=["lang","company","role","first_name","stack","why_you","salary","keyword"];
 const TPL={};const L=()=>TPL[$("lang").value]?$("lang").value:"en";
-const hello=()=>{const n=$("first_name").value.trim();return L()==="es"?"Hola"+(n?" "+n:""):"Hi "+(n||"there")};
-const fill=(t,e)=>t.replaceAll("{{HELLO}}",e(hello())).replaceAll("{{COMPANY}}",e($("company").value)).replaceAll("{{ROLE}}",e($("role").value)).replaceAll("{{FIRST_NAME}}",e($("first_name").value)).replaceAll("{{STACK}}",e($("stack").value)).replaceAll("{{WHY_YOU}}",e($("why_you").value));
+const data=()=>{const d={};F.forEach(f=>d[f]=$(f).value);d.cv_by_email=$("cv_by_email").checked;return d};
 const SUBJ=/^(?:Subject|Asunto): (.*)\n\n/;
-const html=()=>fill(TPL[L()].html,esc),full=()=>fill(TPL[L()].txt,s=>s);
-const txt=()=>full().replace(SUBJ,""),subject=()=>(full().match(SUBJ)||[,""])[1],dm=()=>fill(TPL[L()].dm,s=>s);
+const html=()=>fill(TPL[L()].html,data(),L(),true),full=()=>fill(TPL[L()].txt,data(),L(),false);
+const txt=()=>full().replace(SUBJ,""),subject=()=>(full().match(SUBJ)||[,""])[1],dm=()=>fill(TPL[L()].dm,data(),L(),false);
 function render(){if(!TPL.en)return;$("pv").srcdoc=html();$("subject").value=subject();$("dm").value=dm()}
 const say=m=>{$("msg").textContent=m;setTimeout(()=>$("msg").textContent="",2500)};
 const copy=async(s,m)=>{await navigator.clipboard.writeText(s);say(m)};
@@ -43,8 +45,9 @@ $("cTxt").onclick=()=>copy(txt(),"Texto copiado");
 $("cSub").onclick=()=>copy(subject(),"Asunto copiado");
 $("cDm").onclick=()=>copy(dm(),"DM copiado");
 $("cRich").onclick=async()=>{const h=html();try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([h],{type:"text/html"}),"text/plain":new Blob([txt()],{type:"text/plain"})})]);say("Copiado: pegalo en el redactor de Gmail")}catch(e){say("Tu navegador no permite copiar rico: usá Copy HTML")}};
-const q=new URLSearchParams(location.search);F.forEach(f=>{if(q.get(f)||(f==="first_name"&&q.has(f)))$(f).value=q.get(f)});
-F.forEach(f=>$(f).addEventListener("input",render));
+const q=new URLSearchParams(location.search);F.forEach(f=>{if(q.has(f))$(f).value=q.get(f)});
+if(q.has("cv_by_email"))$("cv_by_email").checked=q.get("cv_by_email")!=="0";
+[...F,"cv_by_email"].forEach(f=>$(f).addEventListener("input",render));
 const get=u=>fetch(u).then(r=>r.text());
-Promise.all(["","es"].map(l=>{const x=l?"."+l:"";return Promise.all([get("template"+x+".html"),get("template"+x+".txt"),get("dm"+x+".txt")]).then(([html,txt,dm])=>TPL[l||"en"]={html,txt,dm})})).then(render);
+Promise.all(LANGS.map(l=>{const x=l==="en"?"":"."+l;return Promise.all([get("template"+x+".html"),get("template"+x+".txt"),get("dm"+x+".txt")]).then(([html,txt,dm])=>TPL[l]={html,txt,dm})})).then(render);
 </script></body></html>

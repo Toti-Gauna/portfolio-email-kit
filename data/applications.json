@@ -15,7 +15,41 @@
     "company": "Tecsol Group",
     "role": "Backend Developer .NET",
     "first_name": "",
-    "stack": "Java (Spring Boot), Python, Node.js y TypeScript sobre Azure",
-    "why_you": "Lo que buscan encaja con cómo trabajo: APIs REST, webhooks y pagos, testing automatizado, Docker y CI/CD, con ownership desde el diseño hasta producción. Mi backend más fuerte es Java con Spring Boot, muy cercano a C# y .NET, así que puedo sumarme rápido."
+    "stack": "C# y .NET, Java (Spring Boot), Python, Node.js y TypeScript sobre Azure",
+    "why_you": "Soy senior en C# y .NET: los usé en Tuenti, en CompliA y en Orbita Eventos para construir microservicios y procesos complejos de backend, con APIs REST, testing automatizado, Docker y CI/CD en Azure. Me interesa porque buscan ownership desde el diseño hasta producción, que es como trabajo hoy."
+  },
+  {
+    "slug": "vule-net-angular-parttime",
+    "lang": "es",
+    "channel": "DM LinkedIn (conectar + mensaje con NET PART TIME)",
+    "company": "",
+    "role": "Senior Full-Stack Developer .NET + Angular + AI (part-time)",
+    "first_name": "",
+    "keyword": "NET PART TIME",
+    "cv_by_email": false,
+    "stack": "C# y .NET, SQL Server y Azure, más Java, Python y TypeScript",
+    "why_you": "Soy senior en C# y .NET: los usé en Tuenti, en CompliA y en Orbita Eventos para construir microservicios y procesos complejos de backend sobre SQL Server y Azure. Uso IA para desarrollar todos los días (Claude, agentes y servidores MCP) y reviso y valido cada cambio que genera, con tests y code reviews antes de llevarlo a producción. Trabajé en un entorno regulado (compliance en Telefónica), fundé Handyx, una startup semifinalista entre 250, y tengo inglés C1."
+  },
+  {
+    "slug": "mpa-fullstack-node-react",
+    "lang": "es",
+    "to": "trebini_juli@mpaconsultora.com.ar",
+    "company": "MPA Consultora",
+    "role": "Senior Fullstack Developer (Node.js + React + AI)",
+    "first_name": "Julieta",
+    "salary": "USD 3.000 mensuales brutos",
+    "stack": "Node.js, TypeScript, React y Next.js, más Python y Java en el backend",
+    "why_you": "Node.js y React son mi stack principal hoy: con ellos construí Orbita Eventos y los portales de Telefónica, y uso herramientas de IA en el desarrollo todos los días. Además llevo features con LLMs a producción, como CompliA."
+  },
+  {
+    "slug": "beccari-ai-platform",
+    "lang": "es",
+    "channel": "DM LinkedIn con CV (conectar primero)",
+    "company": "",
+    "role": "Senior Software Engineer | AI Platform",
+    "first_name": "Emilia",
+    "cv_by_email": false,
+    "stack": "Python, Java (Spring Boot) y Node.js sobre Azure",
+    "why_you": "Es justo lo que hago hoy: sistemas con LLMs en producción, RAG, agentes y evaluación. CompliA es RAG con citas, umbrales de rechazo y un set de evals que corro en cada cambio, y el asistente de Orbita Eventos es un RAG en Python que arma eventos completos. Si les sirve, también me interesa la de Python | Fintech: trabajé en pagos y recarga automática en Tuenti y en una billetera virtual en Tach."
   }
 ]

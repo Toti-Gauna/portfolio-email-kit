@@ -2,7 +2,7 @@ Subject: {{ROLE}} - Ignacio Gauna, Senior AI Fullstack Engineer (5 years in prod
 
 {{HELLO}},
 
-I'm applying for the {{ROLE}} role at {{COMPANY}}. {{WHY_YOU}}
+I'm applying for the {{ROLE}} role{{AT_COMPANY}}. {{WHY_YOU}}
 
 For 5 years I've shipped production products with {{STACK}}, used every day by non-technical people. My CV is attached; here is the short version.
 
@@ -17,7 +17,7 @@ HOW I WORK
 - AI with limits: citations, evals and human approval for anything with legal, financial or customer impact.
 - People: presented to 10 executives and 200 webinar attendees; mentored engineers from trainee to semi-senior; taught programming to 40 students at Ada ITW.
 
-If it fits, I'd love a 20-minute call. I can start soon.
+{{SALARY}}If it fits, I'd love a 20-minute call. I can start soon.
 
 Ignacio Gauna
 Senior AI Fullstack Engineer | Argentina | Remote | English C1

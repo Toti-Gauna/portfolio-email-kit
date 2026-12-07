@@ -2,7 +2,7 @@ Asunto: Postulación {{ROLE}} - Ignacio Gauna, Senior AI Fullstack Engineer
 
 {{HELLO}},
 
-Me postulo a la búsqueda de {{ROLE}} en {{COMPANY}}. {{WHY_YOU}}
+Me postulo a la búsqueda de {{ROLE}}{{AT_COMPANY}}. {{WHY_YOU}}
 
 Hace 5 años que llevo productos a producción con {{STACK}}, usados todos los días por personas no técnicas. Te adjunto el CV; acá va la versión corta.
 
@@ -17,7 +17,7 @@ CÓMO TRABAJO
 - IA con límites: citas, evals y aprobación humana para todo lo que tenga impacto legal, económico o de cara al cliente.
 - Personas: presenté ante 10 ejecutivos y en un webinar para 200 personas; acompañé a compañeros de trainee a semi senior; di programación a 40 alumnas en Ada ITW.
 
-Si encaja, me encantaría tener una llamada de 20 minutos. Puedo empezar pronto.
+{{SALARY}}Si encaja, me encantaría tener una llamada de 20 minutos. Puedo empezar pronto.
 
 Ignacio Gauna
 Senior AI Fullstack Engineer | Argentina | Remoto | Inglés C1
