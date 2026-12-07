@@ -1,15 +1,23 @@
-Subject: {{ROLE}} - Senior AI Fullstack Engineer (RAG in production)
+Subject: {{ROLE}} - Ignacio Gauna, Senior AI Fullstack Engineer (5 years in production)
 
-Hi {{FIRST_NAME}},
+{{HELLO}},
 
 I'm applying for the {{ROLE}} role at {{COMPANY}}. {{WHY_YOU}}
 
-I build AI products end to end with {{STACK}}, from the first prototype to production. My CV is attached.
+For 5 years I've shipped production products with {{STACK}}, used every day by non-technical people. My CV is attached; here is the short version.
 
-- CompliA (Tsoft, 2026): RAG assistant for a telecom's compliance portal, used company-wide. Python microservice, LLM integrations, historical data digitization.
-- Payments & gamification (Tuenti, 2024-2026): payment modules, component system, referral program and benefits wheel. Fullstack, through CI/CD.
+SELECTED WORK
+- Orbita Eventos (Tsoft for Telecom, 2026): immersive events platform built in 6 weeks. Payments, 3D seat selection, admin analytics with heat maps, WhatsApp and email automation, and a Python RAG assistant that drafts a full event from one prompt. Demoed weekly to Telecom senior leadership.
+- CompliA (Tsoft for Telefónica, 2026): AI compliance assistant used by 4,000 employees, managers and directors. RAG with citations, refusal thresholds and evals.
+- Tuenti app (2024-2026): React Native app with 20,000 monthly users. Payments and automatic top-up, games used by 50% of users, referral system used by 65%. Tsoft Special Recognition award, January 2026.
+- Also: Telefónica employee benefits portal, internal developer portal for 40 people, HR hiring tools for 10 global heads, virtual wallet app (Tach).
 
-If it fits, I'd love a 20-minute call. I'm flexible with time zones and can start soon.
+HOW I WORK
+- Production: I own CI/CD and Azure deployments. Docker images with pinned versions, smoke tests after every deploy, QA in dev and prod.
+- AI with limits: citations, evals and human approval for anything with legal, financial or customer impact.
+- People: presented to 10 executives and 200 webinar attendees; mentored engineers from trainee to semi-senior; taught programming to 40 students at Ada ITW.
+
+If it fits, I'd love a 20-minute call. I can start soon.
 
 Ignacio Gauna
 Senior AI Fullstack Engineer | Argentina | Remote | English C1

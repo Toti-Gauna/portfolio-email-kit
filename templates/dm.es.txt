@@ -1,0 +1,9 @@
+{{HELLO}}, ¿cómo estás? Vi la búsqueda de {{ROLE}} en {{COMPANY}} y quería escribirte directamente.
+
+Soy Senior AI Fullstack Engineer, de Argentina, con 5 años llevando productos a producción: CompliA, un asistente de IA que usan 4.000 personas en Telefónica, y la app de Tuenti, con 20.000 usuarios mensuales. Trabajo con {{STACK}}. {{WHY_YOU}}
+
+Te envié el CV por mail también. ¿Te parece si coordinamos una llamada de 15 minutos esta semana?
+
+¡Gracias!
+Ignacio
+toti-gauna.github.io/portafolio-2026

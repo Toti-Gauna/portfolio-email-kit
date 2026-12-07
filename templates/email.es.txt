@@ -1,0 +1,26 @@
+Asunto: Postulación {{ROLE}} - Ignacio Gauna, Senior AI Fullstack Engineer
+
+{{HELLO}},
+
+Me postulo a la búsqueda de {{ROLE}} en {{COMPANY}}. {{WHY_YOU}}
+
+Hace 5 años que llevo productos a producción con {{STACK}}, usados todos los días por personas no técnicas. Te adjunto el CV; acá va la versión corta.
+
+PROYECTOS DESTACADOS
+- Orbita Eventos (Tsoft para Telecom, 2026): plataforma de eventos inmersiva construida en 6 semanas. Pagos, selección de butacas en 3D, analítica con mapas de calor, automatización de WhatsApp y email, y un asistente RAG en Python que arma un evento completo desde un prompt. Se presenta cada semana a la alta gerencia de Telecom.
+- CompliA (Tsoft para Telefónica, 2026): asistente de compliance con IA que usan 4.000 empleados, gerentes y directores. RAG con citas, umbrales de rechazo y evals.
+- App de Tuenti (2024-2026): app React Native con 20.000 usuarios mensuales. Pagos y recarga automática, juegos que usa el 50% de los usuarios y referidos que usa el 65%. Premio de Reconocimiento Especial de Tsoft, enero 2026.
+- Además: portal de beneficios de Telefónica, portal interno para 40 personas, herramientas de selección para 10 heads globales de RR.HH. y la app de billetera virtual de Tach.
+
+CÓMO TRABAJO
+- Producción: me encargo del CI/CD y los deploys en Azure. Imágenes Docker con versiones fijas, smoke test después de cada deploy y QA en desarrollo y producción.
+- IA con límites: citas, evals y aprobación humana para todo lo que tenga impacto legal, económico o de cara al cliente.
+- Personas: presenté ante 10 ejecutivos y en un webinar para 200 personas; acompañé a compañeros de trainee a semi senior; di programación a 40 alumnas en Ada ITW.
+
+Si encaja, me encantaría tener una llamada de 20 minutos. Puedo empezar pronto.
+
+Ignacio Gauna
+Senior AI Fullstack Engineer | Argentina | Remoto | Inglés C1
+LinkedIn: https://www.linkedin.com/in/ignacio-emanuel-gauna
+GitHub: https://github.com/Toti-Gauna
+Portfolio: https://toti-gauna.github.io/portafolio-2026

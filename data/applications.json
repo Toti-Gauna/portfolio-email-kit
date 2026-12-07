@@ -1,10 +1,21 @@
 [
   {
     "slug": "acme-ai",
+    "lang": "en",
     "company": "Acme AI",
     "role": "Senior AI Engineer",
     "first_name": "Sarah",
     "stack": "React, Next.js, Node.js, Python and Java",
     "why_you": "Your work on document intelligence for legal teams is close to what I built, so I could help from day one."
+  },
+  {
+    "slug": "tecsol-backend-net",
+    "lang": "es",
+    "to": "rchiesa@tecsolgroup.com.ar",
+    "company": "Tecsol Group",
+    "role": "Backend Developer .NET",
+    "first_name": "",
+    "stack": "Java (Spring Boot), Python, Node.js y TypeScript sobre Azure",
+    "why_you": "Lo que buscan encaja con cómo trabajo: APIs REST, webhooks y pagos, testing automatizado, Docker y CI/CD, con ownership desde el diseño hasta producción. Mi backend más fuerte es Java con Spring Boot, muy cercano a C# y .NET, así que puedo sumarme rápido."
   }
 ]

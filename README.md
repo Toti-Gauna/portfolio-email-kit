@@ -3,9 +3,11 @@
 Plantilla de email (estética del portfolio) + generador + hosting de imágenes en GitHub Pages.
 
 ## Cómo funciona
-- `templates/email.html` y `templates/email.txt`: plantilla con `{{COMPANY}}`, `{{ROLE}}`, `{{FIRST_NAME}}`, `{{STACK}}`, `{{WHY_YOU}}`.
-- `data/applications.json`: una entrada por postulación → `npm run build` genera `dist/emails/<slug>.html` y `.txt`.
-- `site/index.html`: **composer** web. Completás los campos, ves la vista previa y copiás el email (rico, HTML o texto) y el asunto.
+- `templates/email.html` / `email.txt` (inglés) y `email.es.html` / `email.es.txt` (español): email completo con resumen, proyectos (Orbita Eventos, CompliA, Tuenti) y cómo trabajo.
+- `templates/dm.txt` / `dm.es.txt`: mensaje privado corto para LinkedIn, para la recruiter de la búsqueda o cualquier otra.
+- Variables: `{{HELLO}}` ("Hi Sarah" / "Hola Sarah", o "Hi there" / "Hola" si no hay nombre), `{{COMPANY}}`, `{{ROLE}}`, `{{STACK}}`, `{{WHY_YOU}}`.
+- `data/applications.json`: una entrada por postulación (`"lang": "en"` o `"es"`, `"to"` opcional) → `npm run build` genera `dist/emails/<slug>.html`, `.txt` y `.dm.txt`.
+- `site/index.html`: **composer** web. Elegís idioma, completás los campos, ves la vista previa y copiás el email (rico, HTML o texto), el asunto y el DM. Acepta los campos por URL (`?lang=es&company=...`).
 
 - `site/tracker.html`: **tracker** de postulaciones (contador diario vs meta de 15, follow-ups a los 6 días, exportar CSV / `applications.json`, backup). Cada fila tiene un botón *Email* que abre el composer con los datos ya cargados.
 
