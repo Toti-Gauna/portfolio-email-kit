@@ -14,6 +14,7 @@ main{padding:24px;background:#050505}iframe{width:100%;max-width:640px;height:15
 @media(max-width:800px){.wrap{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #262626}}
 </style></head><body><div class="wrap"><aside>
 <h1>Email Kit</h1><div style="margin-top:6px"><a href="tracker.html" style="color:#ff4d1f;font:12px ui-monospace,monospace">→ Tracker</a></div><small>Completá, mirá y copiá</small>
+<div id="toBox" style="display:none;margin-top:14px;font:13px ui-monospace,Menlo,monospace;color:#c9c4ba">Para: <span id="to"></span> <button id="cTo" class="alt" style="padding:6px 10px">Copiar</button><div id="channel" style="color:#7d7a74;margin-top:6px"></div></div>
 <label>Idioma</label><select id="lang"><option value="en">English</option><option value="es">Español</option></select>
 <label>Company</label><input id="company" value="Acme AI">
 <label>Role</label><input id="role" value="Senior AI Engineer">
@@ -44,10 +45,14 @@ $("cHtml").onclick=()=>copy(html(),"HTML copiado");
 $("cTxt").onclick=()=>copy(txt(),"Texto copiado");
 $("cSub").onclick=()=>copy(subject(),"Asunto copiado");
 $("cDm").onclick=()=>copy(dm(),"DM copiado");
+$("cTo").onclick=()=>copy($("to").textContent,"Email copiado");
 $("cRich").onclick=async()=>{const h=html();try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([h],{type:"text/html"}),"text/plain":new Blob([txt()],{type:"text/plain"})})]);say("Copiado: pegalo en el redactor de Gmail")}catch(e){say("Tu navegador no permite copiar rico: usá Copy HTML")}};
-const q=new URLSearchParams(location.search);F.forEach(f=>{if(q.has(f))$(f).value=q.get(f)});
+const q=new URLSearchParams(location.search);
+async function loadApp(slug){const apps=await fetch("apps.json").then(r=>r.json()).catch(()=>[]);const a=apps.find(x=>x.slug===slug);if(!a){say("No encontré la postulación "+slug);return}
+F.forEach(f=>$(f).value=a[f]??(f==="lang"?"en":""));$("cv_by_email").checked=a.cv_by_email??Boolean(a.to);
+if(a.to||a.channel){$("toBox").style.display="block";$("to").textContent=a.to||"(sin email: solo mensaje privado)";$("cTo").style.display=a.to?"":"none";$("channel").textContent=a.channel||""}}F.forEach(f=>{if(q.has(f))$(f).value=q.get(f)});
 if(q.has("cv_by_email"))$("cv_by_email").checked=q.get("cv_by_email")!=="0";
 [...F,"cv_by_email"].forEach(f=>$(f).addEventListener("input",render));
 const get=u=>fetch(u).then(r=>r.text());
-Promise.all(LANGS.map(l=>{const x=l==="en"?"":"."+l;return Promise.all([get("template"+x+".html"),get("template"+x+".txt"),get("dm"+x+".txt")]).then(([html,txt,dm])=>TPL[l]={html,txt,dm})})).then(render);
+(q.get("app")?loadApp(q.get("app")):Promise.resolve()).then(()=>Promise.all(LANGS.map(l=>{const x=l==="en"?"":"."+l;return Promise.all([get("template"+x+".html"),get("template"+x+".txt"),get("dm"+x+".txt")]).then(([html,txt,dm])=>TPL[l]={html,txt,dm})}))).then(render);
 </script></body></html>
