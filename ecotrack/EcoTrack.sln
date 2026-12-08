@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{BAF66C3E-6BB0-4387-9FB4-7FF7E2B26935}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoTrack.Api", "src\EcoTrack.Api\EcoTrack.Api.csproj", "{3CD029CF-2653-4938-8ECC-078E9613A18C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{AB684E4B-061A-43D9-A177-0B6B2D5D8B52}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoTrack.Tests", "tests\EcoTrack.Tests\EcoTrack.Tests.csproj", "{B4A8806D-E10A-4265-93A9-ED86673C98FB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3CD029CF-2653-4938-8ECC-078E9613A18C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CD029CF-2653-4938-8ECC-078E9613A18C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CD029CF-2653-4938-8ECC-078E9613A18C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CD029CF-2653-4938-8ECC-078E9613A18C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4A8806D-E10A-4265-93A9-ED86673C98FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4A8806D-E10A-4265-93A9-ED86673C98FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4A8806D-E10A-4265-93A9-ED86673C98FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4A8806D-E10A-4265-93A9-ED86673C98FB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3CD029CF-2653-4938-8ECC-078E9613A18C} = {BAF66C3E-6BB0-4387-9FB4-7FF7E2B26935}
+		{B4A8806D-E10A-4265-93A9-ED86673C98FB} = {AB684E4B-061A-43D9-A177-0B6B2D5D8B52}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,11 @@
+manifest_number,facility_code,waste_type,hazard_class,quantity_kg,carrier,manifest_date
+VRD-IMP-0001,PLANT-01,Used oil,Hazardous,1250.5,Eco Transportes SA,2026-11-03
+VRD-IMP-0002,PLANT-01,Batteries,Universal,320,"Recycla, S.R.L.",2026-11-04
+VRD-IMP-0003,PLANT-02,Solvents,Hazardous,410,Eco Transportes SA,2026-11-05
+VRD-IMP-0004,DEPOT-01,Construction debris,NonHazardous,8200,Escombros del Sur,2026-11-06
+VRD-IMP-0005,PLANT-02,Fluorescent lamps,Universal,95,Recycla,2026-11-08
+VRD-IMP-0006,PLANT-99,Used oil,Hazardous,100,Eco Transportes SA,2026-11-09
+VRD-IMP-0007,PLANT-01,Radioactive,Hazardous,50,Eco Transportes SA,2026-11-09
+VRD-IMP-0008,PLANT-01,Sludge,Hazardous,-5,Eco Transportes SA,2026-11-10
+VRD-IMP-0009,PLANT-01,Sludge,Hazardous,700,,2026-11-31
+VRD-IMP-0001,PLANT-01,Used oil,Hazardous,10,Eco Transportes SA,2026-11-11

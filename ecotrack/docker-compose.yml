@@ -1,0 +1,27 @@
+# Local stack with the real database engine: SQL Server + API + web.
+#   export SA_PASSWORD='choose-a-strong-Passw0rd'   (never commit it)
+#   docker compose up --build   ->  http://localhost:8081
+# Sign-in uses the demo token endpoint (Auth__Mode=Dev). Real deployments use Microsoft Entra ID, see docs/DEPLOY.md.
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?set SA_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      retries: 12
+  api:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__Provider: SqlServer
+      Database__AutoMigrate: "true"
+      ConnectionStrings__Default: "Server=db;Database=EcoTrack;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+  web:
+    build: ./web
+    depends_on: [api]
+    ports: ["8081:80"]

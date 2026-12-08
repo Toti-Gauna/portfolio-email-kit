@@ -1,0 +1,56 @@
+# Manual deploy to Azure. Nothing runs until you create the Azure resources and the repository
+# variables/secrets below (see ecotrack/docs/DEPLOY.md). It uses OIDC, so no Azure password is stored in GitHub.
+name: EcoTrack deploy (Azure)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  API_APP: ${{ vars.ECOTRACK_API_APP }}        # Azure App Service name for the API
+  WEB_APP: ${{ vars.ECOTRACK_WEB_APP }}        # Azure Static Web App name (or App Service) for the frontend
+
+jobs:
+  deploy-api:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet test ecotrack/EcoTrack.sln -c Release
+      - run: dotnet publish ecotrack/src/EcoTrack.Api -c Release -o publish
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with: { app-name: "${{ env.API_APP }}", package: publish }
+      - name: Smoke test
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl -fsS "https://${{ env.API_APP }}.azurewebsites.net/health" && exit 0
+            sleep 10
+          done
+          echo "Health check failed after deploy" && exit 1
+
+  deploy-web:
+    needs: deploy-api
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npx ng build
+        working-directory: ecotrack/web
+      - uses: azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: ecotrack/web/dist/web/browser
+          skip_app_build: true

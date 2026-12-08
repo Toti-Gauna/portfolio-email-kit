@@ -1,0 +1,3 @@
+{
+  "navigationFallback": { "rewrite": "/index.html", "exclude": ["/*.{js,css,ico,png,svg}"] }
+}
